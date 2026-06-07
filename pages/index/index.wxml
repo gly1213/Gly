@@ -1,0 +1,38 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <view class="hero card">
+    <view class="hero-title">心电图智能识别</view>
+    <view class="hero-desc">上传或拍摄心电图图谱，自动分析心率与节律</view>
+  </view>
+
+  <!-- 图片选择 / 预览区 -->
+  <view class="upload card">
+    <block wx:if="{{imagePath}}">
+      <image class="preview" src="{{imagePath}}" mode="widthFix" bindtap="onPreview" />
+      <view class="reselect" bindtap="chooseImage">重新选择</view>
+    </block>
+    <block wx:else>
+      <view class="upload-empty" bindtap="chooseImage">
+        <view class="upload-icon">＋</view>
+        <view class="upload-tip">点击上传 / 拍摄心电图</view>
+        <view class="text-sub">支持相册选择或相机拍摄</view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 操作按钮 -->
+  <button class="btn-primary action" disabled="{{!imagePath || loading}}" loading="{{loading}}" bindtap="startRecognize">
+    {{loading ? '识别中...' : '开始识别'}}
+  </button>
+
+  <view class="tips card">
+    <view class="tips-title">拍摄建议</view>
+    <view class="tips-item">· 保持图谱平整、光线均匀，避免反光</view>
+    <view class="tips-item">· 尽量正对拍摄，包含完整导联与网格</view>
+    <view class="tips-item">· 图片越清晰，识别结果越准确</view>
+  </view>
+
+  <view class="disclaimer">
+    本结果由算法自动生成，仅供参考，不能替代专业医师诊断。如有不适请及时就医。
+  </view>
+</view>

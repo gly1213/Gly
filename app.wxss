@@ -1,0 +1,52 @@
+/* app.wxss —— 全局样式 */
+page {
+  --primary: #0d6efd;
+  --primary-light: #e7f1ff;
+  --danger: #e03131;
+  --success: #2f9e44;
+  --text-main: #1f2933;
+  --text-sub: #7b8794;
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  background-color: var(--bg);
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", Helvetica, sans-serif;
+  color: var(--text-main);
+}
+
+.container {
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 24rpx rgba(15, 35, 95, 0.06);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border-radius: 999rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.btn-primary[disabled] {
+  background: #b9c4d4;
+  color: #fff;
+}
+
+.btn-ghost {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 999rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.text-sub {
+  color: var(--text-sub);
+  font-size: 26rpx;
+}

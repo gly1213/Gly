@@ -1,0 +1,27 @@
+<!-- pages/history/history.wxml -->
+<view class="container">
+  <view class="head" wx:if="{{list.length}}">
+    <view class="head-title">共 {{list.length}} 条记录</view>
+    <view class="head-clear" bindtap="onClear">清空</view>
+  </view>
+
+  <block wx:if="{{list.length}}">
+    <view class="item card {{item.level}}" wx:for="{{list}}" wx:key="time" bindtap="openDetail" data-time="{{item.time}}">
+      <image class="item-img" src="{{item.image}}" mode="aspectFill" />
+      <view class="item-body">
+        <view class="item-class">{{item.classification}}</view>
+        <view class="item-meta">
+          <text wx:if="{{item.heartRate}}">{{item.heartRate}} 次/分 · </text>{{item.rhythm}}
+        </view>
+        <view class="item-time">{{item.timeText}}</view>
+      </view>
+      <view class="item-del" catchtap="onDelete" data-time="{{item.time}}">删除</view>
+    </view>
+  </block>
+
+  <view class="empty" wx:else>
+    <view class="empty-icon">🫀</view>
+    <view class="text-sub">暂无识别记录</view>
+    <button class="btn-primary" style="margin-top:40rpx" bindtap="goHome">去识别</button>
+  </view>
+</view>
